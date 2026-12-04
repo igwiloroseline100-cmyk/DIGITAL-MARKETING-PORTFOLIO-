@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Would You Go On Date With Me? ❤️</title>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+
+  body {
+    background: linear-gradient(180deg, #FFE0EC, #FFC2D4, #FF8FAB);
+    min-height: 100vh;
+    padding: 20px 15px 40px;
+    text-align: center;
+    color: #4A0020;
+  }
+
+  main {
+    margin-bottom: 18px;
+  }
+
+  .box-1, .box-2, .box-3, .box-4 {
+    background: white;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 30px 22px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(255, 46, 99, 0.20);
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    color: #D81B60;
+  }
+
+  h2 {
+    font-size: 24px;
+    text-transform: capitalize;
+    margin-bottom: 18px;
+    color: #D81B60;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  #yesBtn {
+    background: #FF2E63;
+    color: white;
+    border: none;
+    padding: 18px 45px;
+    border-radius: 30px;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 5px;
+    box-shadow: 0 8px 20px rgba(255, 46, 99, 0.35);
+  }
+
+  #noBtn {
+    background: #E0E0E0;
+    color: #333;
+    border: none;
+    padding: 16px 35px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 5px;
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+
+  select, input[type="text"], input[type="date"] {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #FFC2D4;
+    border-radius: 15px;
+    font-size: 17px;
+    outline: none;
+    background: #FFF5F8;
+  }
+
+  select:focus, input:focus {
+    border-color: #FF2E63;
+  }
+
+  #submitBtn {
+    background: linear-gradient(135deg, #FF2E63, #FF6B9D);
+    color: white;
+    border: none;
+    padding: 22px 60px;
+    border-radius: 30px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 5px;
+    box-shadow: 0 10px 25px rgba(255, 46, 99, 0.4);
+  }
+</style>
+</head>
+<body>
+<form>
+<main>
+<div class="box-1">
+  <section id="page1">
+    <h1>Would You Go On Date With Me?</h1>
+    <button type="button" id="yesBtn">YES ❤️</button>
+    <button type="button" id="noBtn">No</button>
+  </section>
+</div>
+</main>
+<main>
+<div class="box-2">
+<section id="page2">
+<h2>What Kind Of Date</h2>
+<select id="What-Kind" required>
+<option value="movie">Movie</option>
+<option value="food">Food</option>
+<option value="picnic">Picnic</option>
+<option value="arcade">arcade</option>
+<option value="swimming">swimming</option>
+<option value="others">others</option>
+</select><br><br>
+<input id="others" type="text" placeholder="what do you have in mind">
+</section>
+</div>
+</main>
+<main>
+<div class="box-3">
+<section id="page3">
+<h2> weekend day</h2>
+<select id="Day" required>
+<option value="friday">FRIDAY</option>
+<option value="saturday">SATURDAY</option>
+<option value="sunday">SUNDAY</option>
+</select>
+</section>
+</div>
+</main>
+<main>
+<div class="box-4">
+<section id="page4">
+<h2>pick a date</h2>
+<label> pick a day in december</label>
+<input id="DatePick" type="date" min="2026-12-01" max="2026-12-31" required>
+ </section>
+ </div>
+ </main>
+ <button type="button" id="submitBtn">Send my love 💕</button>
+ </form>
+  <script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  let yesSize = 22;
+
+  function moveNo() {
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    yesSize = yesSize + 4;
+    yesBtn.style.fontSize = yesSize + 'px';
+    yesBtn.style.padding = '18px ' + (45 + yesSize) + 'px';
+  }
+
+  noBtn.addEventListener('mouseover', moveNo);
+  noBtn.addEventListener('touchstart', moveNo);
+  noBtn.addEventListener('click', moveNo);
+
+  yesBtn.addEventListener('click', () => {
+    alert('YAYYY! 💕💖 You said YES! Best decision ever!');
+  });
+
+  const submitBtn = document.getElementById('submitBtn');
+
+  submitBtn.addEventListener('click', () => {
+    const dateType = document.getElementById('What-Kind').value;
+    const day = document.getElementById('Day').value;
+    const date = document.getElementById('DatePick').value;
+    const others = document.getElementById('others').value;
+    const message = `Hi! 💕 I said YES to go on a date with you! I want ${dateType} (${others}) on ${day}, ${date}. It's a date! 💖`;
+    const yourNumber = "2348064150159";
+    const link = `https://api.whatsapp.com/send?phone=${yourNumber}&text=${encodeURIComponent(message)}`;
+    window.location.href = link;
+  });
+  </script>
+ </body>
+</html>
