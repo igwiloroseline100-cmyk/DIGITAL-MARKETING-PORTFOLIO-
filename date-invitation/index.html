@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Would You Go On Date With Me? ❤️</title>
 <style>
-    * {
+  * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -18,19 +18,34 @@
     padding: 20px 15px 40px;
     text-align: center;
     color: #4A0020;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
   }
 
-  main {
-    margin-bottom: 18px;
-  }
-
-  .box-1, .box-2, .box-3, .box-4 {
-    background: white;
+  .slider {
+    width: 100%;
     max-width: 450px;
-    margin: 0 auto;
-    padding: 30px 22px;
+    overflow: hidden;
+  }
+
+  .slide {
+    display: none;
+    background: white;
+    width: 100%;
+    padding: 35px 22px;
     border-radius: 25px;
     box-shadow: 0 10px 30px rgba(255, 46, 99, 0.20);
+    animation: slideIn 0.35s ease;
+  }
+
+  .slide.active {
+    display: block;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(18px); }
+    to { opacity: 1; transform: translateX(0); }
   }
 
   h1 {
@@ -94,83 +109,154 @@
     border-color: #FF2E63;
   }
 
-  #submitBtn {
+  .slider-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .navBtn, #submitBtn {
     background: linear-gradient(135deg, #FF2E63, #FF6B9D);
     color: white;
     border: none;
-    padding: 22px 60px;
+    padding: 15px 24px;
     border-radius: 30px;
-    font-size: 26px;
+    font-size: 18px;
     font-weight: 800;
-    letter-spacing: 0.5px;
     cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 46, 99, 0.3);
+  }
+
+  .navBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .slide-count {
+    color: #D81B60;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 18px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(216, 27, 96, 0.25);
+  }
+
+  .dot.active {
+    background: #D81B60;
+    transform: scale(1.25);
+  }
+
+  #submitBtn {
     width: 100%;
-    max-width: 400px;
-    margin-top: 5px;
-    box-shadow: 0 10px 25px rgba(255, 46, 99, 0.4);
+    margin-top: 20px;
+    padding: 20px 24px;
+    font-size: 22px;
+  }
+
+  .hidden {
+    display: none !important;
   }
 </style>
 </head>
 <body>
-<form>
-<main>
-<div class="box-1">
-  <section id="page1">
+
+<form class="slider" id="dateForm">
+
+  <div class="slide active">
     <h1>Would You Go On Date With Me?</h1>
     <button type="button" id="yesBtn">YES ❤️</button>
     <button type="button" id="noBtn">No</button>
-  </section>
-</div>
-</main>
-<main>
-<div class="box-2">
-<section id="page2">
-<h2>What Kind Of Date</h2>
-<select id="What-Kind" required>
-<option value="movie">Movie</option>
-<option value="food">Food</option>
-<option value="picnic">Picnic</option>
-<option value="arcade">arcade</option>
-<option value="swimming">swimming</option>
-<option value="others">others</option>
-</select><br><br>
-<input id="others" type="text" placeholder="what do you have in mind">
-</section>
-</div>
-</main>
-<main>
-<div class="box-3">
-<section id="page3">
-<h2> weekend day</h2>
-<select id="Day" required>
-<option value="friday">FRIDAY</option>
-<option value="saturday">SATURDAY</option>
-<option value="sunday">SUNDAY</option>
-</select>
-</section>
-</div>
-</main>
-<main>
-<div class="box-4">
-<section id="page4">
-<h2>pick a date</h2>
-<label> pick a day in december</label>
-<input id="DatePick" type="date" min="2026-12-01" max="2026-12-31" required>
- </section>
- </div>
- </main>
- <button type="button" id="submitBtn">Send my love 💕</button>
- </form>
-  <script>
+  </div>
+
+  <div class="slide">
+    <h2>What Kind Of Date</h2>
+    <select id="What-Kind" required>
+      <option value="movie">Movie</option>
+      <option value="food">Food</option>
+      <option value="picnic">Picnic</option>
+      <option value="arcade">arcade</option>
+      <option value="swimming">swimming</option>
+      <option value="others">others</option>
+    </select>
+    <br><br>
+    <input id="others" type="text" placeholder="what do you have in mind">
+  </div>
+
+  <div class="slide">
+    <h2>Weekend Day</h2>
+    <select id="Day" required>
+      <option value="friday">FRIDAY</option>
+      <option value="saturday">SATURDAY</option>
+      <option value="sunday">SUNDAY</option>
+    </select>
+  </div>
+
+  <div class="slide">
+    <h2>Pick A Date</h2>
+    <label for="DatePick">Pick a day in December</label>
+    <input id="DatePick" type="date" min="2026-12-01" max="2026-12-31" required>
+    <button type="button" id="submitBtn">Send my love 💕</button>
+  </div>
+
+  <div class="slider-controls">
+    <button type="button" class="navBtn" id="prevBtn" disabled>Back</button>
+    <span class="slide-count" id="slideCount">1 / 4</span>
+    <button type="button" class="navBtn" id="nextBtn">Next</button>
+  </div>
+
+  <div class="dots" aria-label="Slider progress">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+
+</form>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const slideCount = document.getElementById('slideCount');
   const noBtn = document.getElementById('noBtn');
   const yesBtn = document.getElementById('yesBtn');
+  const submitBtn = document.getElementById('submitBtn');
+
+  let currentSlide = 0;
   let yesSize = 22;
 
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+      dots[i].classList.toggle('active', i === index);
+    });
+
+    currentSlide = index;
+    slideCount.textContent = (index + 1) + ' / ' + slides.length;
+    prevBtn.disabled = index === 0;
+    nextBtn.classList.toggle('hidden', index === slides.length - 1);
+  }
+
   function moveNo() {
-    const x = Math.random() * 300 - 150;
-    const y = Math.random() * 200 - 100;
+    const x = Math.random() * 220 - 110;
+    const y = Math.random() * 120 - 60;
     noBtn.style.transform = `translate(${x}px, ${y}px)`;
-    yesSize = yesSize + 4;
+
+    yesSize += 4;
     yesBtn.style.fontSize = yesSize + 'px';
     yesBtn.style.padding = '18px ' + (45 + yesSize) + 'px';
   }
@@ -181,20 +267,41 @@
 
   yesBtn.addEventListener('click', () => {
     alert('YAYYY! 💕💖 You said YES! Best decision ever!');
+    showSlide(1);
   });
 
-  const submitBtn = document.getElementById('submitBtn');
+  nextBtn.addEventListener('click', () => {
+    if (currentSlide < slides.length - 1) {
+      showSlide(currentSlide + 1);
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (currentSlide > 0) {
+      showSlide(currentSlide - 1);
+    }
+  });
 
   submitBtn.addEventListener('click', () => {
+    const date = document.getElementById('DatePick');
+
+    if (!date.reportValidity()) {
+      return;
+    }
+
     const dateType = document.getElementById('What-Kind').value;
     const day = document.getElementById('Day').value;
-    const date = document.getElementById('DatePick').value;
-    const others = document.getElementById('others').value;
-    const message = `Hi! 💕 I said YES to go on a date with you! I want ${dateType} (${others}) on ${day}, ${date}. It's a date! 💖`;
+    const others = document.getElementById('others').value.trim();
+
+    const extra = dateType === 'others' && others ? ': ' + others : '';
+    const message = `Hi! 💕 I said YES to go on a date with you! I want ${dateType}${extra} on ${day}, ${date.value}. It's a date! 💖`;
+
     const yourNumber = "2348064150159";
     const link = `https://api.whatsapp.com/send?phone=${yourNumber}&text=${encodeURIComponent(message)}`;
+
     window.location.href = link;
   });
-  </script>
- </body>
+</script>
+
+</body>
 </html>
