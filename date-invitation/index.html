@@ -15,18 +15,20 @@
   body {
     background: linear-gradient(180deg, #FFE0EC, #FFC2D4, #FF8FAB);
     min-height: 100vh;
-    padding: 20px 15px 40px;
+    min-height: 100svh;
+    padding: 20px 15px;
     text-align: center;
     color: #4A0020;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
   }
 
   .slider {
     width: 100%;
     max-width: 450px;
     overflow: hidden;
+    margin: auto;
   }
 
   .slide {
@@ -134,31 +136,6 @@
     cursor: not-allowed;
   }
 
-  .slide-count {
-    color: #D81B60;
-    font-weight: 700;
-    font-size: 14px;
-  }
-
-  .dots {
-    display: flex;
-    justify-content: center;
-    gap: 9px;
-    margin-top: 18px;
-  }
-
-  .dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: rgba(216, 27, 96, 0.25);
-  }
-
-  .dot.active {
-    background: #D81B60;
-    transform: scale(1.25);
-  }
-
   #submitBtn {
     width: 100%;
     margin-top: 20px;
@@ -168,6 +145,12 @@
 
   .hidden {
     display: none !important;
+  }
+
+  @media (max-height: 600px) {
+    body {
+      align-items: flex-start;
+    }
   }
 </style>
 </head>
@@ -213,25 +196,15 @@
 
   <div class="slider-controls">
     <button type="button" class="navBtn" id="prevBtn" disabled>Back</button>
-    <span class="slide-count" id="slideCount">1 / 4</span>
     <button type="button" class="navBtn" id="nextBtn">Next</button>
-  </div>
-
-  <div class="dots" aria-label="Slider progress">
-    <span class="dot active"></span>
-    <span class="dot"></span>
-    <span class="dot"></span>
-    <span class="dot"></span>
   </div>
 
 </form>
 
 <script>
   const slides = document.querySelectorAll('.slide');
-  const dots = document.querySelectorAll('.dot');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
-  const slideCount = document.getElementById('slideCount');
   const noBtn = document.getElementById('noBtn');
   const yesBtn = document.getElementById('yesBtn');
   const submitBtn = document.getElementById('submitBtn');
@@ -242,11 +215,9 @@
   function showSlide(index) {
     slides.forEach((slide, i) => {
       slide.classList.toggle('active', i === index);
-      dots[i].classList.toggle('active', i === index);
     });
 
     currentSlide = index;
-    slideCount.textContent = (index + 1) + ' / ' + slides.length;
     prevBtn.disabled = index === 0;
     nextBtn.classList.toggle('hidden', index === slides.length - 1);
   }
